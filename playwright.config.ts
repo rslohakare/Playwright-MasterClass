@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { junit } from 'node:test/reporters';
+import { ENV } from './src/config/env';
 
 /**
  * Read environment variables from file.
@@ -41,7 +42,7 @@ export default defineConfig({
       testDir: './tests/api', //overriding value
       use: {
         trace: 'on', // You can see network tab information in playwright report
-        baseURL: 'http://64.227.160.186:9000/'
+        baseURL: ENV.apiBaseUrl
       }
     },
     {
