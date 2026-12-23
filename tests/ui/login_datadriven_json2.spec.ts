@@ -1,6 +1,6 @@
 
 import { test, expect } from "@playwright/test";
-import users from '../src/data/users.json';
+import users from '../../src/data/users.json';
 
 
 for (const user of users) {
