@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { junit } from 'node:test/reporters';
 
 /**
  * Read environment variables from file.
@@ -35,18 +36,29 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    { //Creating project --->Api test
+      name: 'api',
+      testDir: './tests/api', //overriding value
+      use: {
+        trace: 'on', // You can see network tab information in playwright report
+        baseURL: 'http://64.227.160.186:9000/'
+      }
+    },
     {
       name: 'chromium',
+      testDir: './tests/ui',
       use: { ...devices['Desktop Chrome'] },
     },
 
     // {
     //   name: 'firefox',
+    //   testDir: './tests/ui',
     //   use: { ...devices['Desktop Firefox'] },
     // },
 
     // {
     //   name: 'webkit',
+    //   testDir: './tests/ui',
     //   use: { ...devices['Desktop Safari'] },
     // },
 
@@ -63,10 +75,12 @@ export default defineConfig({
     /* Test against branded browsers. */
     // {
     //   name: 'Microsoft Edge',
+    //   testDir: './tests/ui',
     //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
     // },
     // {
     //   name: 'Google Chrome',
+    //   testDir: './tests/ui',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
   ],
