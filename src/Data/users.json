@@ -1,0 +1,22 @@
+[
+    {
+        "role": "FD",
+        "username": "iamfd",
+        "url": "frontdesk/dashboards"
+    },
+    {
+        "role": "SUP",
+        "username": "iamsup",
+        "url": "supervisor/dashboard"
+    },
+    {
+        "role": "ENG",
+        "username": "iameng",
+        "url": "engineer/dashboard"
+    },
+    {
+        "role": "QC",
+        "username": "iamqc",
+        "url": "qc/dashboard"
+    }
+]
