@@ -1,5 +1,7 @@
 
 import { test, expect } from "@playwright/test";
+import loginResponseSchema from '../../src/schema/login-response.schema.json';
+import { validateJsonSchema } from '../../src/utils/validate_jsonSchema';
 
 test("Verify Login API Test for FD User", async ({ request }) => {
     const startTime = Date.now();
@@ -25,4 +27,11 @@ test("Verify Login API Test for FD User", async ({ request }) => {
     expect(responseBody.data.token).toBeTruthy(); // toBeTruthy check token is not empty, null, undefined or false
     expect(typeof responseBody.data.token).toEqual('string');
     expect(responseBody.data).toHaveProperty('token')
+
+    //JSON Schema validation
+    const result = validateJsonSchema(responseBody, loginResponseSchema);
+    console.log(result);
+
+    expect(result.result).toBe(true)
+
 })
