@@ -8,12 +8,13 @@ const ajv = new Ajv();  //Obj of ajv Class
 const dummyResponse = {
     status: "Success",
     data: {
-        token: 123
+        token: 'aaadfg'
     }
 }
 ajv.compile(loginResponseSchema)
 
-const validate = ajv.compile(loginResponseSchema); //we are passing Json schema to compiler method and returns the checker function
+const validate = ajv.compile(loginResponseSchema); //we are passing Json schema 
+//to compiler method and returns the checker function
 
 const result = validate(dummyResponse);
 console.log(result);
