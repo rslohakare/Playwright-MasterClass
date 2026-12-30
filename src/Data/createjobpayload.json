@@ -1,0 +1,30 @@
+{
+    "mst_service_location_id": 0,
+    "mst_platform_id": 2,
+    "mst_warrenty_status_id": 1,
+    "mst_oem_id": 2,
+    "customer": {
+        "first_name": "Rahul",
+        "last_name": "Lohakare",
+        "mobile_number": "7666118566",
+        "mobile_number_alt": "",
+        "email_id": "lohakare754@gmail.com",
+        "email_id_alt": ""
+    },
+    "customer_address": {
+        "flat_number": "101",
+        "apartment_name": "Sai garden",
+        "street_name": "Hoskote Road",
+        "landmark": "Roll mall",
+        "area": "Whitefield",
+        "pincode": "411011",
+        "country": "India",
+        "state": "Karnataka"
+    },
+    "problems": [
+        {
+            "id": 6,
+            "remark": "Battery Issue"
+        }
+    ]
+}
