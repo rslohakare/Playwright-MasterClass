@@ -2,7 +2,7 @@
 import { test, expect } from "@playwright/test";
 import userDetailsSchema from '../../src/schema/userdetailsapi-response.schema.json';
 import { validateJsonSchema } from "../../src/utils/validate_jsonSchema";
-
+import { attachTestInfo } from '../../src/utils/testInfo_util'
 
 test("Verify user Api request for FD user", async ({ request }) => {
 
@@ -41,6 +41,14 @@ test("Verify user Api request for FD user", async ({ request }) => {
 
     expect(result.result).toBe(true)
 
-
+    const apiInfoData = {
+        requestUrl: await userDetailsFDResponse.url(),
+        httpVerb: 'GET',
+        headers: {
+            authorization: token
+        },
+        responseBody: JSON.stringify(userDetailsFDResponseData, null, 2)
+    }
+    await attachTestInfo('userDetail API Information', apiInfoData)
 
 })

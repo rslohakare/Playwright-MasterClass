@@ -3,7 +3,9 @@ import { test, expect } from "@playwright/test";
 import loginResponseSchema from '../../src/schema/login-response.schema.json';
 import { validateJsonSchema } from '../../src/utils/validate_jsonSchema';
 
-test("Verify Login API Test for FD User", async ({ request }) => {
+import { attachTestInfo } from '../../src/utils/testInfo_util'
+
+test("Verify Login API Test for FD User", async ({ request }, testInfo) => {
     const startTime = Date.now();
     const response = await request.post("v1/login", {
         data:
@@ -34,4 +36,16 @@ test("Verify Login API Test for FD User", async ({ request }) => {
 
     expect(result.result).toBe(true)
 
+    const apiInfoData = {
+        requestUrl: await response.url(),
+        httpVerb: 'POST',
+        requestPayload: {
+            username: 'iamfd', password: 'password'
+        },
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        responseBody: JSON.stringify(responseBody, null, 2)
+    }
+    await attachTestInfo('Login API Information', apiInfoData)
 })
